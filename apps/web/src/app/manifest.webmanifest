@@ -1,0 +1,16 @@
+{
+  "name": "Project X POS",
+  "short_name": "Project X",
+  "description": "Offline-first multi-tenant Indian GST POS and retail operating system.",
+  "start_url": "/pos",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/next.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

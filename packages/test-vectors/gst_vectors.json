@@ -1,0 +1,2620 @@
+{
+  "version": "1.0",
+  "description": "46 golden GST 2.0 & money test vectors shared by Python (pytest) and TypeScript (vitest)",
+  "vectors": [
+    {
+      "id": "01_single_inclusive_5pct_intra",
+      "description": "Single MRP 100.00 item at 5% GST inclusive intra-state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "95.24",
+            "cgst": "2.38",
+            "sgst": "2.38",
+            "igst": "0.00",
+            "tax_total": "4.76",
+            "line_total": "100.00"
+          }
+        ],
+        "subtotal_taxable": "95.24",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "2.38",
+        "sgst_total": "2.38",
+        "igst_total": "0.00",
+        "tax_total": "4.76",
+        "round_off": "0.00",
+        "grand_total": "100.00"
+      }
+    },
+    {
+      "id": "02_single_exclusive_5pct_intra",
+      "description": "Single 100.00 item at 5% GST exclusive intra-state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "100.00",
+            "cgst": "2.50",
+            "sgst": "2.50",
+            "igst": "0.00",
+            "tax_total": "5.00",
+            "line_total": "105.00"
+          }
+        ],
+        "subtotal_taxable": "100.00",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "2.50",
+        "sgst_total": "2.50",
+        "igst_total": "0.00",
+        "tax_total": "5.00",
+        "round_off": "0.00",
+        "grand_total": "105.00"
+      }
+    },
+    {
+      "id": "03_single_inclusive_18pct_intra",
+      "description": "Vim gel 58.00 MRP at 18% GST inclusive intra-state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "58.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "58.00",
+            "discount_total": "0.00",
+            "taxable": "49.15",
+            "cgst": "4.42",
+            "sgst": "4.43",
+            "igst": "0.00",
+            "tax_total": "8.85",
+            "line_total": "58.00"
+          }
+        ],
+        "subtotal_taxable": "49.15",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "4.42",
+        "sgst_total": "4.43",
+        "igst_total": "0.00",
+        "tax_total": "8.85",
+        "round_off": "0.00",
+        "grand_total": "58.00"
+      }
+    },
+    {
+      "id": "04_single_exclusive_18pct_inter_state",
+      "description": "18% exclusive inter-state produces IGST only",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "250.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "500.00",
+            "discount_total": "0.00",
+            "taxable": "500.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "90.00",
+            "tax_total": "90.00",
+            "line_total": "590.00"
+          }
+        ],
+        "subtotal_taxable": "500.00",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "90.00",
+        "tax_total": "90.00",
+        "round_off": "0.00",
+        "grand_total": "590.00"
+      }
+    },
+    {
+      "id": "05_gst20_40pct_inclusive_soft_drink",
+      "description": "GST 2.0 40% demerit slab inclusive on Thums Up 45.00",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "45.00",
+            "discount_total": "0.00",
+            "taxable": "32.14",
+            "cgst": "6.43",
+            "sgst": "6.43",
+            "igst": "0.00",
+            "tax_total": "12.86",
+            "line_total": "45.00"
+          }
+        ],
+        "subtotal_taxable": "32.14",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "6.43",
+        "sgst_total": "6.43",
+        "igst_total": "0.00",
+        "tax_total": "12.86",
+        "round_off": "0.00",
+        "grand_total": "45.00"
+      }
+    },
+    {
+      "id": "06_gst20_40pct_exclusive_inter_state",
+      "description": "GST 2.0 40% exclusive inter-state IGST",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "3.0000",
+            "unit_price": "40.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "120.00",
+            "discount_total": "0.00",
+            "taxable": "120.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "48.00",
+            "tax_total": "48.00",
+            "line_total": "168.00"
+          }
+        ],
+        "subtotal_taxable": "120.00",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "48.00",
+        "tax_total": "48.00",
+        "round_off": "0.00",
+        "grand_total": "168.00"
+      }
+    },
+    {
+      "id": "07_zero_pct_nil_rated_milk_paneer",
+      "description": "0% nil-rated essential milk and paneer",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "27.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "92.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "54.00",
+            "discount_total": "0.00",
+            "taxable": "54.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "54.00"
+          },
+          {
+            "gross": "92.00",
+            "discount_total": "0.00",
+            "taxable": "92.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "92.00"
+          }
+        ],
+        "subtotal_taxable": "146.00",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "146.00"
+      }
+    },
+    {
+      "id": "08_composition_bill_of_supply_ignores_tax_slabs",
+      "description": "Composition store Bill of Supply charges zero tax regardless of item rate",
+      "input": {
+        "document_type": "bill_of_supply",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "50.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "45.00",
+            "line_discount": "5.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "100.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "100.00"
+          },
+          {
+            "gross": "45.00",
+            "discount_total": "5.00",
+            "taxable": "40.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "40.00"
+          }
+        ],
+        "subtotal_taxable": "140.00",
+        "discount_total": "5.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "140.00"
+      }
+    },
+    {
+      "id": "09_unregistered_retail_receipt_with_service_charge",
+      "description": "Unregistered restaurant receipt computes service charge with zero GST",
+      "input": {
+        "document_type": "retail_receipt",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "95.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "190.00",
+            "discount_total": "0.00",
+            "taxable": "190.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "190.00"
+          }
+        ],
+        "subtotal_taxable": "190.00",
+        "discount_total": "0.00",
+        "service_charge": "9.50",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.50",
+        "grand_total": "200.00"
+      }
+    },
+    {
+      "id": "10_fractional_qty_250g_loose_kirana",
+      "description": "0.250 kg Toor Dal at 165.00/kg -> 41.25",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "0.2500",
+            "unit_price": "165.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "41.25",
+            "discount_total": "0.00",
+            "taxable": "41.25",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "41.25"
+          }
+        ],
+        "subtotal_taxable": "41.25",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "41.25"
+      }
+    },
+    {
+      "id": "11_roundoff_49_down",
+      "description": "11_roundoff_49_down",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "10.49",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "10.49",
+            "discount_total": "0.00",
+            "taxable": "10.49",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "10.49"
+          }
+        ],
+        "subtotal_taxable": "10.49",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "-0.49",
+        "grand_total": "10.00"
+      }
+    },
+    {
+      "id": "12_roundoff_50_up",
+      "description": "12_roundoff_50_up",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "10.50",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "10.50",
+            "discount_total": "0.00",
+            "taxable": "10.50",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "10.50"
+          }
+        ],
+        "subtotal_taxable": "10.50",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.50",
+        "grand_total": "11.00"
+      }
+    },
+    {
+      "id": "13_roundoff_51_up",
+      "description": "13_roundoff_51_up",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "10.51",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "10.51",
+            "discount_total": "0.00",
+            "taxable": "10.51",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "10.51"
+          }
+        ],
+        "subtotal_taxable": "10.51",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.49",
+        "grand_total": "11.00"
+      }
+    },
+    {
+      "id": "14_roundoff_disabled",
+      "description": "14_roundoff_disabled",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "10.50",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "10.50",
+            "discount_total": "0.00",
+            "taxable": "10.50",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "10.50"
+          }
+        ],
+        "subtotal_taxable": "10.50",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "10.50"
+      }
+    },
+    {
+      "id": "15_roundoff_on_excl_tax",
+      "description": "15_roundoff_on_excl_tax",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "95.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "95.00",
+            "discount_total": "0.00",
+            "taxable": "95.00",
+            "cgst": "2.37",
+            "sgst": "2.38",
+            "igst": "0.00",
+            "tax_total": "4.75",
+            "line_total": "99.75"
+          }
+        ],
+        "subtotal_taxable": "95.00",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "2.37",
+        "sgst_total": "2.38",
+        "igst_total": "0.00",
+        "tax_total": "4.75",
+        "round_off": "0.25",
+        "grand_total": "100.00"
+      }
+    },
+    {
+      "id": "16_line_discount_inclusive",
+      "description": "16_line_discount_inclusive",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "50.00",
+            "line_discount": "10.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "10.00",
+            "taxable": "85.71",
+            "cgst": "2.14",
+            "sgst": "2.15",
+            "igst": "0.00",
+            "tax_total": "4.29",
+            "line_total": "90.00"
+          }
+        ],
+        "subtotal_taxable": "85.71",
+        "discount_total": "10.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "2.14",
+        "sgst_total": "2.15",
+        "igst_total": "0.00",
+        "tax_total": "4.29",
+        "round_off": "0.00",
+        "grand_total": "90.00"
+      }
+    },
+    {
+      "id": "17_line_discount_exclusive",
+      "description": "17_line_discount_exclusive",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "100.00",
+            "line_discount": "20.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "200.00",
+            "discount_total": "20.00",
+            "taxable": "180.00",
+            "cgst": "16.20",
+            "sgst": "16.20",
+            "igst": "0.00",
+            "tax_total": "32.40",
+            "line_total": "212.40"
+          }
+        ],
+        "subtotal_taxable": "180.00",
+        "discount_total": "20.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "16.20",
+        "sgst_total": "16.20",
+        "igst_total": "0.00",
+        "tax_total": "32.40",
+        "round_off": "-0.40",
+        "grand_total": "212.00"
+      }
+    },
+    {
+      "id": "18_100pct_line_discount_free",
+      "description": "18_100pct_line_discount_free",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "50.00",
+            "line_discount": "50.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "50.00",
+            "discount_total": "50.00",
+            "taxable": "0.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "0.00"
+          }
+        ],
+        "subtotal_taxable": "0.00",
+        "discount_total": "50.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "0.00"
+      }
+    },
+    {
+      "id": "19_zero_price_promo_plus_paid",
+      "description": "19_zero_price_promo_plus_paid",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "0.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "0.00",
+            "discount_total": "0.00",
+            "taxable": "0.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "0.00"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "95.24",
+            "cgst": "2.38",
+            "sgst": "2.38",
+            "igst": "0.00",
+            "tax_total": "4.76",
+            "line_total": "100.00"
+          }
+        ],
+        "subtotal_taxable": "95.24",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "2.38",
+        "sgst_total": "2.38",
+        "igst_total": "0.00",
+        "tax_total": "4.76",
+        "round_off": "0.00",
+        "grand_total": "100.00"
+      }
+    },
+    {
+      "id": "20_multi_qty_line_discount_inter",
+      "description": "20_multi_qty_line_discount_inter",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "3.0000",
+            "unit_price": "45.00",
+            "line_discount": "15.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "135.00",
+            "discount_total": "15.00",
+            "taxable": "85.71",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "34.29",
+            "tax_total": "34.29",
+            "line_total": "120.00"
+          }
+        ],
+        "subtotal_taxable": "85.71",
+        "discount_total": "15.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "34.29",
+        "tax_total": "34.29",
+        "round_off": "0.00",
+        "grand_total": "120.00"
+      }
+    },
+    {
+      "id": "21_bill_disc_even_two_slabs_incl",
+      "description": "21_bill_disc_even_two_slabs_incl",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "20.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "10.00",
+            "taxable": "85.71",
+            "cgst": "2.14",
+            "sgst": "2.15",
+            "igst": "0.00",
+            "tax_total": "4.29",
+            "line_total": "90.00"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "10.00",
+            "taxable": "76.27",
+            "cgst": "6.86",
+            "sgst": "6.87",
+            "igst": "0.00",
+            "tax_total": "13.73",
+            "line_total": "90.00"
+          }
+        ],
+        "subtotal_taxable": "161.98",
+        "discount_total": "20.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "9.00",
+        "sgst_total": "9.02",
+        "igst_total": "0.00",
+        "tax_total": "18.02",
+        "round_off": "0.00",
+        "grand_total": "180.00"
+      }
+    },
+    {
+      "id": "22_bill_disc_even_two_slabs_excl",
+      "description": "22_bill_disc_even_two_slabs_excl",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "20.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "10.00",
+            "taxable": "90.00",
+            "cgst": "2.25",
+            "sgst": "2.25",
+            "igst": "0.00",
+            "tax_total": "4.50",
+            "line_total": "94.50"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "10.00",
+            "taxable": "90.00",
+            "cgst": "8.10",
+            "sgst": "8.10",
+            "igst": "0.00",
+            "tax_total": "16.20",
+            "line_total": "106.20"
+          }
+        ],
+        "subtotal_taxable": "180.00",
+        "discount_total": "20.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "10.35",
+        "sgst_total": "10.35",
+        "igst_total": "0.00",
+        "tax_total": "20.70",
+        "round_off": "0.00",
+        "grand_total": "200.70"
+      }
+    },
+    {
+      "id": "23_bill_disc_remainder_hamilton",
+      "description": "23_bill_disc_remainder_hamilton",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "10.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "3.34",
+            "taxable": "96.66",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "96.66"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "3.33",
+            "taxable": "92.07",
+            "cgst": "2.30",
+            "sgst": "2.30",
+            "igst": "0.00",
+            "tax_total": "4.60",
+            "line_total": "96.67"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "3.33",
+            "taxable": "81.92",
+            "cgst": "7.37",
+            "sgst": "7.38",
+            "igst": "0.00",
+            "tax_total": "14.75",
+            "line_total": "96.67"
+          }
+        ],
+        "subtotal_taxable": "270.65",
+        "discount_total": "10.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "9.67",
+        "sgst_total": "9.68",
+        "igst_total": "0.00",
+        "tax_total": "19.35",
+        "round_off": "0.00",
+        "grand_total": "290.00"
+      }
+    },
+    {
+      "id": "24_bill_disc_remainder_weighted",
+      "description": "24_bill_disc_remainder_weighted",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "1.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "33.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "67.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "33.00",
+            "discount_total": "0.33",
+            "taxable": "31.11",
+            "cgst": "0.78",
+            "sgst": "0.78",
+            "igst": "0.00",
+            "tax_total": "1.56",
+            "line_total": "32.67"
+          },
+          {
+            "gross": "67.00",
+            "discount_total": "0.67",
+            "taxable": "56.21",
+            "cgst": "5.06",
+            "sgst": "5.06",
+            "igst": "0.00",
+            "tax_total": "10.12",
+            "line_total": "66.33"
+          }
+        ],
+        "subtotal_taxable": "87.32",
+        "discount_total": "1.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "5.84",
+        "sgst_total": "5.84",
+        "igst_total": "0.00",
+        "tax_total": "11.68",
+        "round_off": "0.00",
+        "grand_total": "99.00"
+      }
+    },
+    {
+      "id": "25_line_plus_bill_discount_combo",
+      "description": "25_line_plus_bill_discount_combo",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "15.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "75.00",
+            "line_discount": "10.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "60.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "150.00",
+            "discount_total": "20.50",
+            "taxable": "123.33",
+            "cgst": "3.08",
+            "sgst": "3.09",
+            "igst": "0.00",
+            "tax_total": "6.17",
+            "line_total": "129.50"
+          },
+          {
+            "gross": "60.00",
+            "discount_total": "4.50",
+            "taxable": "47.03",
+            "cgst": "4.23",
+            "sgst": "4.24",
+            "igst": "0.00",
+            "tax_total": "8.47",
+            "line_total": "55.50"
+          }
+        ],
+        "subtotal_taxable": "170.36",
+        "discount_total": "25.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "7.31",
+        "sgst_total": "7.33",
+        "igst_total": "0.00",
+        "tax_total": "14.64",
+        "round_off": "0.00",
+        "grand_total": "185.00"
+      }
+    },
+    {
+      "id": "26_bill_disc_100pct_full",
+      "description": "26_bill_disc_100pct_full",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "150.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "50.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "50.00",
+            "discount_total": "50.00",
+            "taxable": "0.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "0.00"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "100.00",
+            "taxable": "0.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "0.00"
+          }
+        ],
+        "subtotal_taxable": "0.00",
+        "discount_total": "150.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "0.00",
+        "grand_total": "0.00"
+      }
+    },
+    {
+      "id": "27_bill_disc_inter_state",
+      "description": "27_bill_disc_inter_state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "25.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "200.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "50.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "200.00",
+            "discount_total": "20.00",
+            "taxable": "180.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "32.40",
+            "tax_total": "32.40",
+            "line_total": "212.40"
+          },
+          {
+            "gross": "50.00",
+            "discount_total": "5.00",
+            "taxable": "45.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "2.25",
+            "tax_total": "2.25",
+            "line_total": "47.25"
+          }
+        ],
+        "subtotal_taxable": "225.00",
+        "discount_total": "25.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "34.65",
+        "tax_total": "34.65",
+        "round_off": "0.35",
+        "grand_total": "260.00"
+      }
+    },
+    {
+      "id": "28_restaurant_5pct_sc_5pct_gst",
+      "description": "28_restaurant_5pct_sc_5pct_gst",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "95.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "2.0000",
+            "unit_price": "20.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "190.00",
+            "discount_total": "0.00",
+            "taxable": "190.00",
+            "cgst": "4.75",
+            "sgst": "4.75",
+            "igst": "0.00",
+            "tax_total": "9.50",
+            "line_total": "199.50"
+          },
+          {
+            "gross": "40.00",
+            "discount_total": "0.00",
+            "taxable": "40.00",
+            "cgst": "1.00",
+            "sgst": "1.00",
+            "igst": "0.00",
+            "tax_total": "2.00",
+            "line_total": "42.00"
+          }
+        ],
+        "subtotal_taxable": "230.00",
+        "discount_total": "0.00",
+        "service_charge": "11.50",
+        "service_charge_tax": "0.58",
+        "cgst_total": "6.04",
+        "sgst_total": "6.04",
+        "igst_total": "0.00",
+        "tax_total": "12.08",
+        "round_off": "0.42",
+        "grand_total": "254.00"
+      }
+    },
+    {
+      "id": "29_restaurant_10pct_sc_5pct_gst",
+      "description": "29_restaurant_10pct_sc_5pct_gst",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "10.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "220.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "2.0000",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "220.00",
+            "discount_total": "0.00",
+            "taxable": "220.00",
+            "cgst": "5.50",
+            "sgst": "5.50",
+            "igst": "0.00",
+            "tax_total": "11.00",
+            "line_total": "231.00"
+          },
+          {
+            "gross": "90.00",
+            "discount_total": "0.00",
+            "taxable": "90.00",
+            "cgst": "2.25",
+            "sgst": "2.25",
+            "igst": "0.00",
+            "tax_total": "4.50",
+            "line_total": "94.50"
+          }
+        ],
+        "subtotal_taxable": "310.00",
+        "discount_total": "0.00",
+        "service_charge": "31.00",
+        "service_charge_tax": "1.55",
+        "cgst_total": "8.52",
+        "sgst_total": "8.53",
+        "igst_total": "0.00",
+        "tax_total": "17.05",
+        "round_off": "-0.05",
+        "grand_total": "358.00"
+      }
+    },
+    {
+      "id": "30_hotel_specified_18pct_sc",
+      "description": "30_hotel_specified_18pct_sc",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "10.00",
+        "service_charge_tax_rate_percent": "18.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "500.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "500.00",
+            "discount_total": "0.00",
+            "taxable": "500.00",
+            "cgst": "45.00",
+            "sgst": "45.00",
+            "igst": "0.00",
+            "tax_total": "90.00",
+            "line_total": "590.00"
+          }
+        ],
+        "subtotal_taxable": "500.00",
+        "discount_total": "0.00",
+        "service_charge": "50.00",
+        "service_charge_tax": "9.00",
+        "cgst_total": "49.50",
+        "sgst_total": "49.50",
+        "igst_total": "0.00",
+        "tax_total": "99.00",
+        "round_off": "0.00",
+        "grand_total": "649.00"
+      }
+    },
+    {
+      "id": "31_restaurant_sc_inter_state",
+      "description": "31_restaurant_sc_inter_state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "180.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "360.00",
+            "discount_total": "0.00",
+            "taxable": "360.00",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "18.00",
+            "tax_total": "18.00",
+            "line_total": "378.00"
+          }
+        ],
+        "subtotal_taxable": "360.00",
+        "discount_total": "0.00",
+        "service_charge": "18.00",
+        "service_charge_tax": "0.90",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "18.90",
+        "tax_total": "18.90",
+        "round_off": "0.10",
+        "grand_total": "397.00"
+      }
+    },
+    {
+      "id": "32_restaurant_sc_with_bill_disc",
+      "description": "32_restaurant_sc_with_bill_disc",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "30.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "220.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "90.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "220.00",
+            "discount_total": "21.29",
+            "taxable": "198.71",
+            "cgst": "4.97",
+            "sgst": "4.97",
+            "igst": "0.00",
+            "tax_total": "9.94",
+            "line_total": "208.65"
+          },
+          {
+            "gross": "90.00",
+            "discount_total": "8.71",
+            "taxable": "81.29",
+            "cgst": "2.03",
+            "sgst": "2.03",
+            "igst": "0.00",
+            "tax_total": "4.06",
+            "line_total": "85.35"
+          }
+        ],
+        "subtotal_taxable": "280.00",
+        "discount_total": "30.00",
+        "service_charge": "14.00",
+        "service_charge_tax": "0.70",
+        "cgst_total": "7.35",
+        "sgst_total": "7.35",
+        "igst_total": "0.00",
+        "tax_total": "14.70",
+        "round_off": "0.30",
+        "grand_total": "309.00"
+      }
+    },
+    {
+      "id": "33_restaurant_sc_no_roundoff",
+      "description": "33_restaurant_sc_no_roundoff",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "95.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "95.00",
+            "discount_total": "0.00",
+            "taxable": "95.00",
+            "cgst": "2.37",
+            "sgst": "2.38",
+            "igst": "0.00",
+            "tax_total": "4.75",
+            "line_total": "99.75"
+          }
+        ],
+        "subtotal_taxable": "95.00",
+        "discount_total": "0.00",
+        "service_charge": "4.75",
+        "service_charge_tax": "0.24",
+        "cgst_total": "2.49",
+        "sgst_total": "2.50",
+        "igst_total": "0.00",
+        "tax_total": "4.99",
+        "round_off": "0.00",
+        "grand_total": "104.74"
+      }
+    },
+    {
+      "id": "34_medical_strip_split_5of15",
+      "description": "34_medical_strip_split_5of15",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "0.3333",
+            "unit_price": "33.76",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "11.25",
+            "discount_total": "0.00",
+            "taxable": "10.71",
+            "cgst": "0.27",
+            "sgst": "0.27",
+            "igst": "0.00",
+            "tax_total": "0.54",
+            "line_total": "11.25"
+          }
+        ],
+        "subtotal_taxable": "10.71",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.27",
+        "sgst_total": "0.27",
+        "igst_total": "0.00",
+        "tax_total": "0.54",
+        "round_off": "0.00",
+        "grand_total": "11.25"
+      }
+    },
+    {
+      "id": "35_medical_strip_split_3of15",
+      "description": "35_medical_strip_split_3of15",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "0.2000",
+            "unit_price": "125.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "25.00",
+            "discount_total": "0.00",
+            "taxable": "23.81",
+            "cgst": "0.59",
+            "sgst": "0.60",
+            "igst": "0.00",
+            "tax_total": "1.19",
+            "line_total": "25.00"
+          }
+        ],
+        "subtotal_taxable": "23.81",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.59",
+        "sgst_total": "0.60",
+        "igst_total": "0.00",
+        "tax_total": "1.19",
+        "round_off": "0.00",
+        "grand_total": "25.00"
+      }
+    },
+    {
+      "id": "36_kirana_125g_at_240kg",
+      "description": "36_kirana_125g_at_240kg",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "0.1250",
+            "unit_price": "240.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "30.00",
+            "discount_total": "0.00",
+            "taxable": "28.57",
+            "cgst": "0.71",
+            "sgst": "0.72",
+            "igst": "0.00",
+            "tax_total": "1.43",
+            "line_total": "30.00"
+          }
+        ],
+        "subtotal_taxable": "28.57",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.71",
+        "sgst_total": "0.72",
+        "igst_total": "0.00",
+        "tax_total": "1.43",
+        "round_off": "0.00",
+        "grand_total": "30.00"
+      }
+    },
+    {
+      "id": "37_kirana_1_5kg_sugar_5pct_incl",
+      "description": "37_kirana_1_5kg_sugar_5pct_incl",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.5000",
+            "unit_price": "48.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "72.00",
+            "discount_total": "0.00",
+            "taxable": "68.57",
+            "cgst": "1.71",
+            "sgst": "1.72",
+            "igst": "0.00",
+            "tax_total": "3.43",
+            "line_total": "72.00"
+          }
+        ],
+        "subtotal_taxable": "68.57",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "1.71",
+        "sgst_total": "1.72",
+        "igst_total": "0.00",
+        "tax_total": "3.43",
+        "round_off": "0.00",
+        "grand_total": "72.00"
+      }
+    },
+    {
+      "id": "38_kirana_5g_spice_at_800kg",
+      "description": "38_kirana_5g_spice_at_800kg",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "0.0050",
+            "unit_price": "800.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "4.00",
+            "discount_total": "0.00",
+            "taxable": "3.81",
+            "cgst": "0.09",
+            "sgst": "0.10",
+            "igst": "0.00",
+            "tax_total": "0.19",
+            "line_total": "4.00"
+          }
+        ],
+        "subtotal_taxable": "3.81",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.09",
+        "sgst_total": "0.10",
+        "igst_total": "0.00",
+        "tax_total": "0.19",
+        "round_off": "0.00",
+        "grand_total": "4.00"
+      }
+    },
+    {
+      "id": "39_kirana_2_75L_oil_145",
+      "description": "39_kirana_2_75L_oil_145",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.7500",
+            "unit_price": "145.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "398.75",
+            "discount_total": "0.00",
+            "taxable": "379.76",
+            "cgst": "9.49",
+            "sgst": "9.50",
+            "igst": "0.00",
+            "tax_total": "18.99",
+            "line_total": "398.75"
+          }
+        ],
+        "subtotal_taxable": "379.76",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "9.49",
+        "sgst_total": "9.50",
+        "igst_total": "0.00",
+        "tax_total": "18.99",
+        "round_off": "0.25",
+        "grand_total": "399.00"
+      }
+    },
+    {
+      "id": "40_kirana_6line_all_4_slabs",
+      "description": "40_kirana_6line_all_4_slabs",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "10.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "27.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "145.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "58.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "2.0000",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "0.5000",
+            "unit_price": "165.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "3.0000",
+            "unit_price": "10.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "54.00",
+            "discount_total": "1.17",
+            "taxable": "52.83",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "52.83"
+          },
+          {
+            "gross": "145.00",
+            "discount_total": "3.16",
+            "taxable": "135.09",
+            "cgst": "3.37",
+            "sgst": "3.38",
+            "igst": "0.00",
+            "tax_total": "6.75",
+            "line_total": "141.84"
+          },
+          {
+            "gross": "58.00",
+            "discount_total": "1.26",
+            "taxable": "48.08",
+            "cgst": "4.33",
+            "sgst": "4.33",
+            "igst": "0.00",
+            "tax_total": "8.66",
+            "line_total": "56.74"
+          },
+          {
+            "gross": "90.00",
+            "discount_total": "1.96",
+            "taxable": "62.89",
+            "cgst": "12.57",
+            "sgst": "12.58",
+            "igst": "0.00",
+            "tax_total": "25.15",
+            "line_total": "88.04"
+          },
+          {
+            "gross": "82.50",
+            "discount_total": "1.80",
+            "taxable": "80.70",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "80.70"
+          },
+          {
+            "gross": "30.00",
+            "discount_total": "0.65",
+            "taxable": "27.95",
+            "cgst": "0.70",
+            "sgst": "0.70",
+            "igst": "0.00",
+            "tax_total": "1.40",
+            "line_total": "29.35"
+          }
+        ],
+        "subtotal_taxable": "407.54",
+        "discount_total": "10.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "20.97",
+        "sgst_total": "20.99",
+        "igst_total": "0.00",
+        "tax_total": "41.96",
+        "round_off": "0.50",
+        "grand_total": "450.00"
+      }
+    },
+    {
+      "id": "41_mixed_incl_and_excl_same_bill",
+      "description": "41_mixed_incl_and_excl_same_bill",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "100.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "95.24",
+            "cgst": "2.38",
+            "sgst": "2.38",
+            "igst": "0.00",
+            "tax_total": "4.76",
+            "line_total": "100.00"
+          },
+          {
+            "gross": "100.00",
+            "discount_total": "0.00",
+            "taxable": "100.00",
+            "cgst": "9.00",
+            "sgst": "9.00",
+            "igst": "0.00",
+            "tax_total": "18.00",
+            "line_total": "118.00"
+          }
+        ],
+        "subtotal_taxable": "195.24",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "11.38",
+        "sgst_total": "11.38",
+        "igst_total": "0.00",
+        "tax_total": "22.76",
+        "round_off": "0.00",
+        "grand_total": "218.00"
+      }
+    },
+    {
+      "id": "42_large_wholesale_inter_state",
+      "description": "42_large_wholesale_inter_state",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "inter_state",
+        "bill_discount": "500.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "50.0000",
+            "unit_price": "260.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "0.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "100.0000",
+            "unit_price": "145.00",
+            "line_discount": "200.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "20.0000",
+            "unit_price": "58.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "13000.00",
+            "discount_total": "228.39",
+            "taxable": "12771.61",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "12771.61"
+          },
+          {
+            "gross": "14500.00",
+            "discount_total": "451.23",
+            "taxable": "14048.77",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "702.44",
+            "tax_total": "702.44",
+            "line_total": "14751.21"
+          },
+          {
+            "gross": "1160.00",
+            "discount_total": "20.38",
+            "taxable": "1139.62",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "205.13",
+            "tax_total": "205.13",
+            "line_total": "1344.75"
+          }
+        ],
+        "subtotal_taxable": "27960.00",
+        "discount_total": "700.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "907.57",
+        "tax_total": "907.57",
+        "round_off": "0.43",
+        "grand_total": "28868.00"
+      }
+    },
+    {
+      "id": "43_odd_paisa_cgst_sgst_split",
+      "description": "43_odd_paisa_cgst_sgst_split",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "0.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": false,
+        "lines": [
+          {
+            "qty": "1.0000",
+            "unit_price": "1.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "11.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "3.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "1.00",
+            "discount_total": "0.00",
+            "taxable": "0.95",
+            "cgst": "0.02",
+            "sgst": "0.03",
+            "igst": "0.00",
+            "tax_total": "0.05",
+            "line_total": "1.00"
+          },
+          {
+            "gross": "11.00",
+            "discount_total": "0.00",
+            "taxable": "11.00",
+            "cgst": "0.99",
+            "sgst": "0.99",
+            "igst": "0.00",
+            "tax_total": "1.98",
+            "line_total": "12.98"
+          },
+          {
+            "gross": "3.00",
+            "discount_total": "0.00",
+            "taxable": "2.14",
+            "cgst": "0.43",
+            "sgst": "0.43",
+            "igst": "0.00",
+            "tax_total": "0.86",
+            "line_total": "3.00"
+          }
+        ],
+        "subtotal_taxable": "14.09",
+        "discount_total": "0.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "1.44",
+        "sgst_total": "1.45",
+        "igst_total": "0.00",
+        "tax_total": "2.89",
+        "round_off": "0.00",
+        "grand_total": "16.98"
+      }
+    },
+    {
+      "id": "44_medical_4line_mixed_bill",
+      "description": "44_medical_4line_mixed_bill",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "20.00",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "33.76",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "0.4000",
+            "unit_price": "125.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "215.00",
+            "line_discount": "15.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "980.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "67.52",
+            "discount_total": "1.04",
+            "taxable": "63.31",
+            "cgst": "1.58",
+            "sgst": "1.59",
+            "igst": "0.00",
+            "tax_total": "3.17",
+            "line_total": "66.48"
+          },
+          {
+            "gross": "50.00",
+            "discount_total": "0.77",
+            "taxable": "46.89",
+            "cgst": "1.17",
+            "sgst": "1.17",
+            "igst": "0.00",
+            "tax_total": "2.34",
+            "line_total": "49.23"
+          },
+          {
+            "gross": "215.00",
+            "discount_total": "18.08",
+            "taxable": "187.54",
+            "cgst": "4.69",
+            "sgst": "4.69",
+            "igst": "0.00",
+            "tax_total": "9.38",
+            "line_total": "196.92"
+          },
+          {
+            "gross": "980.00",
+            "discount_total": "15.11",
+            "taxable": "918.94",
+            "cgst": "22.97",
+            "sgst": "22.98",
+            "igst": "0.00",
+            "tax_total": "45.95",
+            "line_total": "964.89"
+          }
+        ],
+        "subtotal_taxable": "1216.68",
+        "discount_total": "35.00",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "30.41",
+        "sgst_total": "30.43",
+        "igst_total": "0.00",
+        "tax_total": "60.84",
+        "round_off": "0.48",
+        "grand_total": "1278.00"
+      }
+    },
+    {
+      "id": "45_restaurant_5line_full_dinner",
+      "description": "45_restaurant_5line_full_dinner",
+      "input": {
+        "document_type": "tax_invoice",
+        "supply_type": "intra_state",
+        "bill_discount": "50.00",
+        "service_charge_percent": "5.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "2.0000",
+            "unit_price": "95.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "2.0000",
+            "unit_price": "20.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "220.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "3.0000",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": false
+          },
+          {
+            "qty": "1.0000",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "tax_rate_percent": "40.00",
+            "tax_inclusive": true
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "190.00",
+            "discount_total": "15.08",
+            "taxable": "174.92",
+            "cgst": "4.37",
+            "sgst": "4.38",
+            "igst": "0.00",
+            "tax_total": "8.75",
+            "line_total": "183.67"
+          },
+          {
+            "gross": "40.00",
+            "discount_total": "3.18",
+            "taxable": "36.82",
+            "cgst": "0.92",
+            "sgst": "0.92",
+            "igst": "0.00",
+            "tax_total": "1.84",
+            "line_total": "38.66"
+          },
+          {
+            "gross": "220.00",
+            "discount_total": "17.46",
+            "taxable": "202.54",
+            "cgst": "5.06",
+            "sgst": "5.07",
+            "igst": "0.00",
+            "tax_total": "10.13",
+            "line_total": "212.67"
+          },
+          {
+            "gross": "135.00",
+            "discount_total": "10.71",
+            "taxable": "124.29",
+            "cgst": "3.10",
+            "sgst": "3.11",
+            "igst": "0.00",
+            "tax_total": "6.21",
+            "line_total": "130.50"
+          },
+          {
+            "gross": "45.00",
+            "discount_total": "3.57",
+            "taxable": "29.59",
+            "cgst": "5.92",
+            "sgst": "5.92",
+            "igst": "0.00",
+            "tax_total": "11.84",
+            "line_total": "41.43"
+          }
+        ],
+        "subtotal_taxable": "568.16",
+        "discount_total": "50.00",
+        "service_charge": "28.41",
+        "service_charge_tax": "1.42",
+        "cgst_total": "20.08",
+        "sgst_total": "20.11",
+        "igst_total": "0.00",
+        "tax_total": "40.19",
+        "round_off": "0.24",
+        "grand_total": "637.00"
+      }
+    },
+    {
+      "id": "46_composition_with_bill_disc_and_round",
+      "description": "46_composition_with_bill_disc_and_round",
+      "input": {
+        "document_type": "bill_of_supply",
+        "supply_type": "intra_state",
+        "bill_discount": "12.50",
+        "service_charge_percent": "0.00",
+        "service_charge_tax_rate_percent": "5.00",
+        "round_off_enabled": true,
+        "lines": [
+          {
+            "qty": "1.5000",
+            "unit_price": "48.00",
+            "line_discount": "2.00",
+            "tax_rate_percent": "5.00",
+            "tax_inclusive": true
+          },
+          {
+            "qty": "2.0000",
+            "unit_price": "14.37",
+            "line_discount": "0.00",
+            "tax_rate_percent": "18.00",
+            "tax_inclusive": false
+          }
+        ]
+      },
+      "expected": {
+        "lines": [
+          {
+            "gross": "72.00",
+            "discount_total": "10.86",
+            "taxable": "61.14",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "61.14"
+          },
+          {
+            "gross": "28.74",
+            "discount_total": "3.64",
+            "taxable": "25.10",
+            "cgst": "0.00",
+            "sgst": "0.00",
+            "igst": "0.00",
+            "tax_total": "0.00",
+            "line_total": "25.10"
+          }
+        ],
+        "subtotal_taxable": "86.24",
+        "discount_total": "14.50",
+        "service_charge": "0.00",
+        "service_charge_tax": "0.00",
+        "cgst_total": "0.00",
+        "sgst_total": "0.00",
+        "igst_total": "0.00",
+        "tax_total": "0.00",
+        "round_off": "-0.24",
+        "grand_total": "86.00"
+      }
+    }
+  ]
+}

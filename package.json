@@ -1,0 +1,12 @@
+{
+  "name": "project-x",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter @project-x/web dev",
+    "build:web": "pnpm --filter @project-x/web build",
+    "typecheck:web": "pnpm --filter @project-x/web typecheck",
+    "test:web": "pnpm --filter @project-x/web test",
+    "test:parity": "pnpm --filter @project-x/web exec vitest run src/core/money/gst.test.ts",
+    "check:no-float": "python scripts/check_no_float_money.py"
+  }
+}
