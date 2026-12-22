@@ -35,17 +35,17 @@ test("Day 13 Checkpoint 3: Medical Preset (counter_search) -> Batch/Expiry Stock
 
   await expect(page.getByText(/Step 3 of 3/i)).toBeVisible();
   await page.getByRole("button", { name: /Launch Configured Store/i }).click();
-  await page.waitForURL("**/workspace");
+  await page.waitForURL("**/pos");
 
-  await expect(page.getByText("Skin: counter_search")).toBeVisible();
+  await expect(page.getByTestId("medical-catalog-table")).toBeVisible({ timeout: 15_000 });
 
   // 2. Stock-in Expired + Near-Expiry FEFO Batches for Dolo 650 + Fresh Schedule H Azithral 500
-  await page.getByRole("button", { name: /Purchases & Stock/i }).click();
+  await page.getByRole("link", { name: /Purchases & Stock/i }).click();
   await page.waitForURL("**/purchases");
 
   await page.getByRole("button", { name: /New Supplier/i }).click();
   await page.getByPlaceholder("e.g. Shree Ganesh Traders").fill("Apollo Pharma Supply");
-  await page.getByPlaceholder("98xxxxxxxx").fill("9833001122");
+  await page.getByPlaceholder("98xxxxxxxx").first().fill("9833001122");
   await page.getByRole("button", { name: /Save Supplier/i }).click();
   await expect(page.getByTestId("purchases-notice")).toContainText("Apollo Pharma Supply");
 

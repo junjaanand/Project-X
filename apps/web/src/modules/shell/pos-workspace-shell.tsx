@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createElement, useMemo, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { t } from "@/core/i18n/messages";
 import { moduleRegistry } from "@/core/module-registry/registry";
@@ -43,8 +42,8 @@ export function PosWorkspaceShell() {
   const [pinModalOpen, setPinModalOpen] = useState(false);
 
   const navLinks = useMemo(
-    () => (config ? moduleRegistry.getNavLinks(config.modules) : []),
-    [config]
+    () => (config ? moduleRegistry.getNavLinks(config.modules, store?.role) : []),
+    [config, store?.role]
   );
 
   if (loading) {
@@ -75,15 +74,6 @@ export function PosWorkspaceShell() {
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
             <span className="text-base font-bold tracking-tight text-foreground">{store.name}</span>
-            <Badge
-              variant="outline"
-              className="border-primary/25 bg-primary/5 font-mono text-[11px] text-primary"
-            >
-              {store.seeded.primary_doc_type.replace(/_/g, " ").toUpperCase()}
-            </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px]">
-              {config.layout}
-            </Badge>
             <SlotOutlet name="header_badges" />
           </div>
 

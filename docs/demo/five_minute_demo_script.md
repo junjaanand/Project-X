@@ -41,7 +41,6 @@ Run this 5-minute walkthrough to demonstrate how one codebase adapts across Kira
 
 ---
 
-## Minute 5 — Unified Owner Analytics, Settings & Proof of Engine (`/dashboard`, `/settings`, `/workspace`)
+## Minute 5 — Unified Owner Analytics & Store Settings (`/dashboard`, `/settings`)
 1. Open `/dashboard`: view today's sales summary, tender split (`Cash`/`UPI`/`Card`/`Udhaar`), low-stock & near-expiry cards, and CSV export (`GSTR` / sales ledger).
-2. Open `/settings`: show how toggles (`table_kot`, `batch_expiry`, `unit_splitting`, `recipe_deduction`) govern the UI declaratively via `store_configs`.
-3. Open `/workspace`: click **Switch Skin Live** if asked how fast one tenant changes capabilities without deploying a second app.
+2. Open `/settings`: show how toggles (`table_kot`, `batch_expiry`, `unit_splitting`, `recipe_deduction`) govern the UI declaratively via `store_configs`, or click **Load Demo Store Data** / switch billing mode cleanly without deploying a second app.

@@ -85,7 +85,7 @@ pnpm --filter @project-x/web dev --port 3000
 
 ### 4. One-Click Demo Store Suite (`3 Stores + Stock + KOTs + FEFO`)
 1. Open `http://localhost:3000/register` and create an owner account.
-2. On `/onboarding` (or `/workspace`), click **Load Demo Store Data**.
+2. On `/onboarding` (or `/settings`), click **Load Demo Store Data**.
 3. Project X seeds:
    - **Demo Kirana Store** (SKU catalog, initial stock, cash/UPI bill & Udhaar khata bill)
    - **Demo Spice Kitchen** (pantry ingredient stock, settled dine-in bill on `T1`, active multi-station KOT on `T2`)

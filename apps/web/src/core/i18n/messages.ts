@@ -71,12 +71,12 @@ export const EN_MESSAGES = {
   "staff.switchNow": "Quick Switch",
 
   // Settings
-  "settings.title": "Store Configuration & Module Engine",
-  "settings.subtitle": "Swap counter/table layouts, toggle feature modules, billing GST rules, and UI language.",
-  "settings.save": "Save Store Config",
-  "settings.saving": "Saving Configuration...",
-  "settings.savedNotice": "Store configuration saved and activated across terminal workspaces.",
-  "settings.conflictWarning": "Dependency rule check:",
+  "settings.title": "Store Settings",
+  "settings.subtitle": "Manage billing layout, store features, GST rules, and language.",
+  "settings.save": "Save Settings",
+  "settings.saving": "Saving Settings...",
+  "settings.savedNotice": "Store settings saved successfully.",
+  "settings.conflictWarning": "Setting check:",
 } as const;
 
 export type MessageKey = keyof typeof EN_MESSAGES;

@@ -147,7 +147,7 @@ export default function OnboardingPage() {
         }),
       });
       setAccessToken(res.access_token);
-      router.push("/workspace");
+      router.push("/pos");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to configure store.");
     } finally {
@@ -160,7 +160,7 @@ export default function OnboardingPage() {
     setLoadingDemoSuite(true);
     try {
       await seedDemoStoreSuite();
-      router.push("/workspace");
+      router.push("/pos");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Failed to load demo store suite.");
     } finally {
@@ -180,12 +180,13 @@ export default function OnboardingPage() {
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-6 px-6 py-10">
       <div className="flex items-center justify-between">
         <div>
-          <Badge variant="outline">Store Setup Wizard</Badge>
+          <Badge variant="secondary">Store Setup</Badge>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Configure Your Store Engine
+            Set Up Your Store
           </h1>
           <p className="text-sm text-muted-foreground">
-            Step {step} of 3 — auto-seeds units, GST 2.0 slabs (0/5/18/40%), and invoice series.
+            Step {step} of 3 — configures billing format, GST rates, and product units for your
+            shop.
           </p>
         </div>
         <div className="flex gap-1.5">
@@ -202,12 +203,12 @@ export default function OnboardingPage() {
         <CardContent className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Badge>One-Click Showcase</Badge>
-              <span className="text-sm font-semibold">Explore All 3 Store Skins Immediately</span>
+              <Badge variant="secondary">Sample Stores</Badge>
+              <span className="text-sm font-semibold">Try With Ready-Made Demo Stores</span>
             </div>
             <p className="text-xs text-muted-foreground">
-              Creates Demo Kirana Store, Demo Spice Kitchen (live Table T2 KOT), and Demo MedPlus
-              Pharmacy (FEFO batches + Rx sale) so you can switch skins from the header.
+              Loads sample Kirana, Restaurant (+ live KOT), and Pharmacy stores with stock and
+              sample bills so you can explore right away.
             </p>
           </div>
           <Button
@@ -228,15 +229,15 @@ export default function OnboardingPage() {
             {step === 1
               ? "1. Store Identity & Tax Registration"
               : step === 2
-                ? "2. Choose Your Primary Store Skin"
-                : "3. Modules, Billing Rules & Counter PIN"}
+                ? "2. Choose Your Business Type"
+                : "3. Features, Tax Mode & Counter PIN"}
           </CardTitle>
           <CardDescription>
             {step === 1
-              ? "Determines whether bills print as GST Tax Invoices, Bills of Supply, or Retail Receipts."
+              ? "Sets whether bills print as GST Tax Invoices, Bills of Supply, or Retail Receipts."
               : step === 2
-                ? "Everything runs on one engine—your preset selects the default layout and starter modules."
-                : "Fine-tune active modules before auto-seeding your store database."}
+                ? "Select your shop category to activate the matching billing layout and tools."
+                : "Review active store features and receipt preferences before launching."}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -342,9 +343,6 @@ export default function OnboardingPage() {
                         <span className="font-medium">{p.title}</span>
                         {selected && <Badge>Selected</Badge>}
                       </div>
-                      <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-                        {p.layout}
-                      </code>
                       <p className="text-xs text-muted-foreground">{p.summary}</p>
                     </button>
                   );

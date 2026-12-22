@@ -5,15 +5,16 @@ import {
   CheckCircle2,
   Languages,
   LayoutGrid,
+  Plus,
   Save,
   ShieldAlert,
   SlidersHorizontal,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 
 import { AppNavHeader } from "@/components/app-nav-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,7 @@ import {
   StoreConfigPayload,
   StorePreset,
   apiFetch,
+  seedDemoStoreSuite,
 } from "@/core/auth/client";
 import { t } from "@/core/i18n/messages";
 import { parseScaled } from "@/core/money/gst";
@@ -33,11 +35,17 @@ import { ModuleRuleOut } from "@/core/reports/types";
 import { useStoreConfig } from "@/core/store-config/context";
 
 const LAYOUT_OPTIONS: { id: LayoutId; label: string; desc: string }[] = [
-  { id: "counter_grid", label: "Counter Grid (Kirana)", desc: "Fast touch product tiles + weight modal" },
-  { id: "table_floor", label: "Table Floor & KOT (Restaurant)", desc: "Table map, multi-round KOT & KDS" },
-  { id: "counter_search", label: "Counter Search (Medical)", desc: "Keyboard-first salt & batch search" },
-  { id: "counter_quick", label: "Counter Quick (Hostel/Canteen)", desc: "Combo rush buttons & prepaid wallet" },
+  { id: "counter_grid", label: "Kirana & Retail Counter", desc: "Fast touch product grid & weight splits" },
+  { id: "table_floor", label: "Restaurant & Cafe (Tables + KDS)", desc: "Floor table map, KOT rounds & kitchen screen" },
+  { id: "counter_search", label: "Pharmacy & Medical", desc: "Keyboard F2 salt search, FEFO batches & strip split" },
 ];
+
+const UNBUILT_V02_MODULES = new Set([
+  "hostel_wallet",
+  "vision_checkout",
+  "supplier_bill_scan",
+  "owner_ai_copilot",
+]);
 
 export function SettingsWorkspace() {
   const { store, config, loading, error, refreshStore } = useStoreConfig();
@@ -46,6 +54,7 @@ export function SettingsWorkspace() {
   const [draft, setDraft] = useState<StoreConfigPayload | null>(null);
   const [seedTables, setSeedTables] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [seedingDemo, setSeedingDemo] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -129,6 +138,23 @@ export function SettingsWorkspace() {
       setActionError(err instanceof Error ? err.message : "Failed to save store configuration.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleLoadDemoSuite() {
+    setSeedingDemo(true);
+    setNotice(null);
+    setActionError(null);
+    try {
+      const res = await seedDemoStoreSuite();
+      await refreshStore();
+      setNotice(
+        `Loaded ${res.stores_seeded.length} demo stores (Kirana, Spice Kitchen & MedPlus). Use the top-bar store switcher to switch stores.`
+      );
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Failed to load demo store data.");
+    } finally {
+      setSeedingDemo(false);
     }
   }
 
@@ -231,15 +257,15 @@ export function SettingsWorkspace() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <LayoutGrid className="h-4 w-4 text-emerald-700" />
-                Active Workspace Skin & Layout
+                <LayoutGrid className="h-4 w-4 text-primary" />
+                Store Billing Mode
               </CardTitle>
               <CardDescription>
-                Choose how the POS terminal adapts its screen tree for {store.name}.
+                Choose how the POS terminal is arranged for {store.name}.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {LAYOUT_OPTIONS.map((opt) => {
                   const selected = current.layout === opt.id;
                   return (
@@ -255,15 +281,12 @@ export function SettingsWorkspace() {
                       }
                       className={`rounded-lg border p-3.5 text-left transition-colors ${
                         selected
-                          ? "border-emerald-600 bg-emerald-50/70"
+                          ? "border-primary bg-primary/5 ring-2 ring-primary/20"
                           : "border-border hover:bg-muted/40"
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold text-sm">{opt.label}</span>
-                        <Badge variant={selected ? "default" : "outline"} className="font-mono text-[10px]">
-                          {opt.id}
-                        </Badge>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold">{opt.label}</span>
                       </div>
                       <p className="mt-1 text-xs text-muted-foreground">{opt.desc}</p>
                     </button>
@@ -273,7 +296,7 @@ export function SettingsWorkspace() {
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <div className="space-y-1">
-                  <Label htmlFor="store-preset">Store Vertical Preset</Label>
+                  <Label htmlFor="store-preset">Business Category</Label>
                   <select
                     id="store-preset"
                     className="h-9 rounded-md border border-input bg-background px-3 text-sm"
@@ -308,62 +331,45 @@ export function SettingsWorkspace() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <SlidersHorizontal className="h-4 w-4 text-emerald-700" />
-                Feature Modules & Dependency Manifest
+                <SlidersHorizontal className="h-4 w-4 text-primary" />
+                Store Features
               </CardTitle>
               <CardDescription>
-                Enable domain modules needed for this store. Incompatible combinations are flagged.
+                Turn retail, kitchen, or pharmacy tools on or off for this store.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {rules.map((rule) => {
-                const checked = Boolean(current.modules[rule.id]);
-                return (
-                  <div
-                    key={rule.id}
-                    data-testid={`module-card-${rule.id}`}
-                    className="flex items-start justify-between gap-3 rounded-lg border p-3.5"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
+              {rules
+                .filter((rule) => !UNBUILT_V02_MODULES.has(rule.id))
+                .map((rule) => {
+                  const checked = Boolean(current.modules[rule.id]);
+                  return (
+                    <div
+                      key={rule.id}
+                      data-testid={`module-card-${rule.id}`}
+                      className="flex items-start justify-between gap-3 rounded-lg border p-3.5"
+                    >
+                      <div className="space-y-1">
                         <span className="text-sm font-medium">{rule.label}</span>
-                        <Badge variant="outline" className="text-[10px] uppercase">
-                          {rule.category}
-                        </Badge>
+                        <p className="text-xs text-muted-foreground">{rule.description}</p>
                       </div>
-                      <p className="text-xs text-muted-foreground">{rule.description}</p>
-                      {(rule.requires_layouts.length > 0 || rule.conflicts_modules.length > 0) && (
-                        <div className="flex flex-wrap gap-1 pt-0.5 text-[10px] text-amber-800">
-                          {rule.requires_layouts.length > 0 && (
-                            <span className="rounded bg-amber-100 px-1.5 py-0.5">
-                              Requires: {rule.requires_layouts.join(", ")}
-                            </span>
-                          )}
-                          {rule.conflicts_modules.length > 0 && (
-                            <span className="rounded bg-rose-100 px-1.5 py-0.5 text-rose-800">
-                              Conflicts: {rule.conflicts_modules.join(", ")}
-                            </span>
-                          )}
-                        </div>
-                      )}
+                      <Switch
+                        aria-label={rule.label}
+                        data-testid={`module-switch-${rule.id}`}
+                        checked={checked}
+                        onCheckedChange={(nextChecked) =>
+                          updateDraft((prev) => ({
+                            ...prev,
+                            modules: {
+                              ...prev.modules,
+                              [rule.id]: nextChecked,
+                            },
+                          }))
+                        }
+                      />
                     </div>
-                    <Switch
-                      aria-label={rule.label}
-                      data-testid={`module-switch-${rule.id}`}
-                      checked={checked}
-                      onCheckedChange={(nextChecked) =>
-                        updateDraft((prev) => ({
-                          ...prev,
-                          modules: {
-                            ...prev.modules,
-                            [rule.id]: nextChecked,
-                          },
-                        }))
-                      }
-                    />
-                  </div>
-                );
-              })}
+                  );
+                })}
             </CardContent>
           </Card>
 
@@ -570,6 +576,34 @@ export function SettingsWorkspace() {
             </Button>
           </div>
         </form>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Sparkles className="h-4 w-4 text-primary" />
+              Stores &amp; Sample Data
+            </CardTitle>
+            <CardDescription>
+              Add another shop branch or load the 3 sample demo stores (Kirana, Restaurant + KOT,
+              Pharmacy).
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-3">
+            <Button nativeButton={false} variant="outline" render={<Link href="/onboarding" />}>
+              <Plus className="mr-1.5 h-4 w-4" />
+              Add New Store
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              data-testid="load-demo-suite-btn"
+              disabled={seedingDemo || saving}
+              onClick={() => void handleLoadDemoSuite()}
+            >
+              {seedingDemo ? "Seeding Demo Stores..." : "Load Demo Store Data"}
+            </Button>
+          </CardContent>
+        </Card>
       </main>
     </div>
   );

@@ -9,7 +9,7 @@ test("Day 12 Full Business Day: Settings -> Stock-In Purchase -> Staff & PIN Swi
   const password = "Password123!";
   const storeName = `Day12 Bazaar ${unique}`;
 
-  // 1. Register + Onboard Kirana Store -> lands on /workspace
+  // 1. Register + Onboard Kirana Store -> lands directly on /pos
   await page.goto("/register");
   await page.locator("#full_name").fill("Day12 Store Owner");
   await page.locator("#email").fill(ownerEmail);
@@ -24,10 +24,10 @@ test("Day 12 Full Business Day: Settings -> Stock-In Purchase -> Staff & PIN Swi
   await page.getByRole("button", { name: /^Continue$/i }).click();
   await expect(page.getByText(/Step 3 of 3/i)).toBeVisible();
   await page.getByRole("button", { name: /Launch Configured Store/i }).click();
-  await page.waitForURL("**/workspace");
+  await page.waitForURL("**/pos");
 
   // 2. Open /settings -> test module dependency warning + valid save
-  await page.getByRole("button", { name: /^Settings$/i }).click();
+  await page.getByRole("link", { name: /^Settings$/i }).click();
   await page.waitForURL("**/settings");
   await expect(page.getByTestId("module-card-table_kot")).toBeVisible();
 
@@ -38,10 +38,10 @@ test("Day 12 Full Business Day: Settings -> Stock-In Purchase -> Staff & PIN Swi
   await page.getByTestId("save-settings-btn").click();
   await expect(page.getByTestId("settings-error")).toContainText("table_floor");
 
-  // Revert invalid module, enable supplier_bill_scan & choose Hindi UI readiness
+  // Revert invalid module, toggle unit_splitting cleanly & choose Hindi UI readiness
   await page.getByTestId("module-switch-table_kot").click();
   await expect(page.getByTestId("settings-dependency-warnings")).toBeHidden();
-  await page.getByTestId("module-switch-supplier_bill_scan").click();
+  await page.getByTestId("module-switch-unit_splitting").click();
   await page.getByTestId("ui-language-select").selectOption("hi");
   await page.getByTestId("save-settings-btn").click();
   await expect(page.getByTestId("settings-notice")).toBeVisible({ timeout: 15_000 });

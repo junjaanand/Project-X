@@ -49,7 +49,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         });
         setAccessToken(res.access_token);
         if (res.active_store_id) {
-          router.push("/workspace");
+          router.push("/pos");
         } else {
           router.push("/onboarding");
         }

@@ -55,6 +55,12 @@ describe("config-driven ModuleRegistry", () => {
     expect(coreHrefs).toContain("/dashboard");
     expect(coreHrefs).toContain("/staff");
     expect(coreHrefs).toContain("/settings");
+    expect(coreHrefs).not.toContain("/workspace");
+
+    const cashierHrefs = moduleRegistry.getNavLinks(FLAGS_NONE, "cashier").map((l) => l.href);
+    expect(cashierHrefs).toContain("/pos");
+    expect(cashierHrefs).not.toContain("/dashboard");
+    expect(cashierHrefs).not.toContain("/settings");
     expect(t("dash.title")).toContain("Dashboard");
   });
 });

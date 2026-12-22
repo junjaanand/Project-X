@@ -23,10 +23,10 @@ test("Day 11 Business Flows: Stock-In + Wastage -> Udhaar Sale -> Khata Collecti
   await page.getByRole("button", { name: /^Continue$/i }).click();
   await expect(page.getByText(/Step 3 of 3/i)).toBeVisible();
   await page.getByRole("button", { name: /Launch Configured Store/i }).click();
-  await page.waitForURL("**/workspace");
+  await page.waitForURL("**/pos");
 
   // 2. Purchases & Stock-In + Wastage via /purchases
-  await page.getByRole("button", { name: /Purchases & Stock/i }).click();
+  await page.getByRole("link", { name: /Purchases & Stock/i }).click();
   await page.waitForURL("**/purchases");
   await expect(page.getByText(/Low-Stock Alerts \(\d+\)/i)).toBeVisible();
   await expect(page.getByTestId("low-stock-pill-KIR-005")).toBeVisible();

@@ -64,9 +64,8 @@ test("Day 8 offline PWA billing: 3 offline bills -> reload offline -> reconnect 
   // Onboarding Step 3 (demo toggle defaults to true)
   await expect(page.getByText(/Step 3 of 3/i)).toBeVisible();
   await page.getByRole("button", { name: /Launch Configured Store/i }).click();
-  await page.waitForURL("**/workspace");
+  await page.waitForURL("**/pos");
 
-  await page.goto("/pos");
   await expect(page.getByRole("button", { name: /Tata Salt 1kg/i }).first()).toBeVisible();
   await expect(page.getByTestId("leased-series-badge")).toContainText("Series D1: 50 left");
 

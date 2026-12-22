@@ -16,7 +16,7 @@ test("Day 15 Showcase: 1-Click Load Demo Store Data -> Switch All 3 Skins (Kiran
   const email = `day15demo-${unique}@example.com`;
   const password = "Password123!";
 
-  // 1. Register fresh owner -> click 1-click "Load Demo Store Data" on /onboarding
+  // 1. Register fresh owner -> click 1-click "Load Demo Store Data" on /onboarding -> lands on /pos
   await page.goto("/register");
   await page.locator("#full_name").fill("Day 15 Presenter");
   await page.locator("#email").fill(email);
@@ -25,20 +25,16 @@ test("Day 15 Showcase: 1-Click Load Demo Store Data -> Switch All 3 Skins (Kiran
   await page.waitForURL("**/onboarding");
 
   await page.getByTestId("load-demo-suite-btn").click();
-  await page.waitForURL("**/workspace", { timeout: 120_000 });
-  await expect(page.getByRole("heading", { name: "Demo Kirana Store" })).toBeVisible({
-    timeout: 15_000,
-  });
+  await page.waitForURL("**/pos", { timeout: 120_000 });
 
   const storeSwitcher = page.getByLabel("Switch active store");
-  await expect(storeSwitcher).toBeVisible();
+  await expect(storeSwitcher).toBeVisible({ timeout: 15_000 });
   const storeOptions = await storeSwitcher.locator("option").allTextContents();
   expect(storeOptions.some((t) => t.includes("Demo Kirana Store"))).toBe(true);
   expect(storeOptions.some((t) => t.includes("Demo Spice Kitchen"))).toBe(true);
   expect(storeOptions.some((t) => t.includes("Demo MedPlus Pharmacy"))).toBe(true);
 
   // 2. Skin 1 — Demo Kirana Store (counter_grid) -> populate cart & capture screenshot
-  await page.goto("/pos");
   await expect(page.getByRole("button", { name: /Pay & Generate Bill \(F9\)/i })).toBeVisible({
     timeout: 15_000,
   });
@@ -52,23 +48,16 @@ test("Day 15 Showcase: 1-Click Load Demo Store Data -> Switch All 3 Skins (Kiran
   }
   await page.screenshot({ path: path.join(SCREENSHOTS_DIR, "01_kirana_counter.png") });
 
-  // 3. Switch to Skin 2 — Demo Spice Kitchen (table_floor + live Table T2 KOT)
-  await page.goto("/workspace");
-  const switcherR = page.getByLabel("Switch active store");
-  const spiceValue = await switcherR.evaluate((el) => {
+  // 3. Switch via header dropdown to Skin 2 — Demo Spice Kitchen (table_floor + live Table T2 KOT)
+  const spiceValue = await storeSwitcher.evaluate((el) => {
     const opt = Array.from((el as HTMLSelectElement).options).find((o) =>
       o.text.includes("Demo Spice Kitchen")
     );
     return opt?.value ?? "";
   });
   expect(spiceValue).toBeTruthy();
-  await switcherR.selectOption(spiceValue);
-  await expect(page.getByRole("heading", { name: "Demo Spice Kitchen" })).toBeVisible({
-    timeout: 15_000,
-  });
-  await expect(page.getByText("Skin: table_floor")).toBeVisible();
+  await storeSwitcher.selectOption(spiceValue);
 
-  await page.goto("/pos");
   await expect(page.getByTestId("table-card-T2")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("table-card-T2")).toContainText(/KOT active/i);
   await page.getByTestId("table-card-T2").click();
@@ -81,9 +70,11 @@ test("Day 15 Showcase: 1-Click Load Demo Store Data -> Switch All 3 Skins (Kiran
   await page.goto("/kds");
   await expect(page.getByText(/KOT-/).first()).toBeVisible({ timeout: 15_000 });
 
-  // 4. Switch to Skin 3 — Demo MedPlus Pharmacy (counter_search + FEFO + Schedule H)
-  await page.goto("/workspace");
+  // Return to POS shell header to switch via dropdown to Skin 3 — Demo MedPlus Pharmacy
+  await page.getByRole("button", { name: /Floor Map \/ POS/i }).click();
+  await page.waitForURL("**/pos");
   const switcherM = page.getByLabel("Switch active store");
+  await expect(switcherM).toBeVisible({ timeout: 15_000 });
   const medValue = await switcherM.evaluate((el) => {
     const opt = Array.from((el as HTMLSelectElement).options).find((o) =>
       o.text.includes("Demo MedPlus Pharmacy")
@@ -91,13 +82,12 @@ test("Day 15 Showcase: 1-Click Load Demo Store Data -> Switch All 3 Skins (Kiran
     return opt?.value ?? "";
   });
   expect(medValue).toBeTruthy();
-  await switcherM.selectOption(medValue);
-  await expect(page.getByRole("heading", { name: "Demo MedPlus Pharmacy" })).toBeVisible({
-    timeout: 15_000,
-  });
-  await expect(page.getByText("Skin: counter_search")).toBeVisible();
-
-  await page.goto("/pos");
+  await Promise.all([
+    page.waitForResponse(
+      (res) => res.url().includes("/api/v1/auth/select-store") && res.status() === 200
+    ),
+    switcherM.selectOption(medValue),
+  ]);
   await expect(page.getByTestId("medical-catalog-table")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("med-row-MED-001")).toContainText("DL-FEFO-14D");
   await page.getByTestId("add-tab-MED-001").click();

@@ -2,74 +2,70 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SystemHealthCard } from "@/components/system-health-card";
 
-const PLANNED_SKINS = [
+const STORE_MODES = [
   {
-    name: "Kirana Retail",
-    layout: "counter_grid",
-    day: "Days 7–8",
-    summary: "Quick tile grid, weight conversions, UPI QR, offline-safe billing.",
+    id: "kirana",
+    name: "Kirana & General Retail",
+    tag: "Fast Counter POS",
+    summary:
+      "Touch product grid, loose weight splits (kg/g), UPI QR bills, customer Udhaar khata, and offline billing.",
   },
   {
-    name: "Restaurant & KDS",
-    layout: "table_floor",
-    day: "Days 9–10",
-    summary: "Floor table map, multi-round KOTs, live WebSocket kitchen display, recipes.",
+    id: "restaurant",
+    name: "Restaurants & Cafes",
+    tag: "Tables + Live KDS",
+    summary:
+      "Color-coded floor table map, station-wise KOT rounds, real-time Kitchen Display, and recipe stock tracking.",
   },
   {
-    name: "Medical Store",
-    layout: "counter_search",
-    day: "Day 13",
-    summary: "Salt + brand F2 search, FEFO batch selection, expiry alerts, strip splitting.",
+    id: "medical",
+    name: "Pharmacy & Medical",
+    tag: "FEFO + Rx Billing",
+    summary:
+      "Instant salt & brand search (F2), automatic near-expiry FEFO lots, strip-to-tablet splitting, and Schedule H Rx.",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-12">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-8 px-6 py-12">
       <header className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-          <Badge variant="outline">Day 2 Ready</Badge>
-          <Badge variant="secondary">One Engine, Many Skins</Badge>
+          <Badge variant="secondary">GST Ready Billing</Badge>
+          <Badge variant="outline">Works Offline</Badge>
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Project X — Central Composable POS OS
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Project X — Smart Billing, Stock &amp; Khata for Your Shop
         </h1>
         <p className="max-w-2xl text-base text-muted-foreground">
-          Multi-tenant PostgreSQL core with strict{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">FORCE RLS</code>{" "}
-          isolation, Argon2 + Staff PIN auth, and config-driven store layouts.
+          Built for Indian retail counters, dining floors, and pharmacies. Ring GST bills in
+          seconds, collect payments via UPI &amp; Udhaar, and keep working even when internet drops.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <Button nativeButton={false} render={<Link href="/register" />}>
-            Create Owner Account
+          <Button nativeButton={false} variant="pay" size="lg" render={<Link href="/register" />}>
+            Create Store Account
           </Button>
-          <Button nativeButton={false} variant="outline" render={<Link href="/login" />}>
+          <Button nativeButton={false} variant="outline" size="lg" render={<Link href="/login" />}>
             Sign In
           </Button>
-          <Button nativeButton={false} variant="secondary" render={<Link href="/workspace" />}>
-            Open Workspace
+          <Button nativeButton={false} variant="secondary" size="lg" render={<Link href="/pos" />}>
+            Open POS
           </Button>
         </div>
       </header>
 
-      <SystemHealthCard />
-
       <section className="grid gap-4 sm:grid-cols-3">
-        {PLANNED_SKINS.map((skin) => (
-          <Card key={skin.layout}>
+        {STORE_MODES.map((mode) => (
+          <Card key={mode.id}>
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-lg">{skin.name}</CardTitle>
-                <Badge variant="outline">{skin.day}</Badge>
+                <CardTitle className="text-lg">{mode.name}</CardTitle>
               </div>
-              <CardDescription>
-                Layout: <code className="font-mono text-xs">{skin.layout}</code>
-              </CardDescription>
+              <CardDescription className="font-medium text-primary">{mode.tag}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">{skin.summary}</p>
+              <p className="text-sm text-muted-foreground">{mode.summary}</p>
             </CardContent>
           </Card>
         ))}

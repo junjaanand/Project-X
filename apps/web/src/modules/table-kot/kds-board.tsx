@@ -249,15 +249,6 @@ export function KdsBoard() {
             >
               Floor Map / POS
             </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              nativeButton={false}
-              render={<Link href="/workspace" />}
-            >
-              Workspace
-            </Button>
             <Button type="button" size="sm" variant="outline" onClick={() => void loadKots()}>
               <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
               Refresh

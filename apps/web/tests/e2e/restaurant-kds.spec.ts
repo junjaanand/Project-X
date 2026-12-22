@@ -23,18 +23,23 @@ test("Day 10 Checkpoint 2: live Kirana -> Restaurant switch + multi-tab Waiter &
   await page.getByRole("button", { name: /^Continue$/i }).click();
   await expect(page.getByText(/Step 3 of 3/i)).toBeVisible();
   await page.getByRole("button", { name: /Launch Configured Store/i }).click();
-  await page.waitForURL("**/workspace");
+  await page.waitForURL("**/pos");
 
   // Confirm Kirana counter layout loads initially
-  await page.goto("/pos");
   await expect(page.getByRole("button", { name: /Pay & Generate Bill/i })).toBeVisible();
 
-  // 2. Switch LIVE from Kirana -> Restaurant + KDS (zero code change) in /workspace
-  await page.goto("/workspace");
-  await page.getByTestId("switch-restaurant-btn").click();
-  await expect(page.getByTestId("skin-switch-banner")).toContainText(
-    /Switched live to Restaurant \+ KDS/i
-  );
+  // 2. Switch LIVE from Kirana -> Restaurant + KDS via Store Settings
+  await page.getByRole("link", { name: /^Settings$/i }).click();
+  await page.waitForURL("**/settings");
+  await page.getByTestId("layout-opt-table_floor").click();
+  await page.locator("#store-preset").selectOption("restaurant");
+  await page.getByTestId("module-switch-table_kot").click();
+  await page.getByTestId("module-switch-recipe_deduction").click();
+  await page.locator("#gst-mode").selectOption("exclusive");
+  await page.locator("#receipt-fmt").selectOption("thermal_80mm");
+  await page.locator("#svc-charge").fill("5.00");
+  await page.getByTestId("save-settings-btn").click();
+  await expect(page.getByTestId("settings-notice")).toBeVisible({ timeout: 15_000 });
 
   // Stock up restaurant raw ingredients + provision a real kitchen_chef staff user via API
   const setupSummary = await page.evaluate(
@@ -44,6 +49,13 @@ test("Day 10 Checkpoint 2: live Kirana -> Restaurant switch + multi-tab Waiter &
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
+
+      await fetch("/api/v1/catalog/seed-demo", {
+        method: "POST",
+        headers,
+        credentials: "include",
+        body: JSON.stringify({ preset: "restaurant" }),
+      });
 
       const prodsRes = await fetch("/api/v1/catalog/products", {
         headers,
@@ -118,7 +130,7 @@ test("Day 10 Checkpoint 2: live Kirana -> Restaurant switch + multi-tab Waiter &
     await chefPage.locator("#identifier").fill(chefEmail);
     await chefPage.locator("#password").fill(password);
     await chefPage.getByRole("button", { name: /^Sign In$/i }).click();
-    await chefPage.waitForURL("**/workspace");
+    await chefPage.waitForURL("**/pos");
 
     await chefPage.goto("/kds");
     await expect(chefPage.getByText(/Role: kitchen_chef/i)).toBeVisible();
