@@ -1196,6 +1196,7 @@ export function CounterSearchLayout({ store }: LayoutProps) {
             </Button>
             <Button
               type="button"
+              variant="pay"
               disabled={cartLines.length === 0}
               data-testid="medical-pay-btn"
               onClick={openCheckoutDialog}

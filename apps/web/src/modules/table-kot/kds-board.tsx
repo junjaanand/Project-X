@@ -208,7 +208,7 @@ export function KdsBoard() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="border-b bg-card/80 px-4 py-3 backdrop-blur">
+      <header className="border-b border-border bg-card/95 px-4 py-3 shadow-2xs backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <ChefHat className="h-5 w-5 text-primary" />

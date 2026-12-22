@@ -2,6 +2,7 @@
 
 import { KeyRound } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { createElement, useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +37,7 @@ export function SlotOutlet({
 }
 
 export function PosWorkspaceShell() {
+  const pathname = usePathname();
   const { store, stores, config, loading, error, refreshStore, switchStore, logout } =
     useStoreConfig();
   const [pinModalOpen, setPinModalOpen] = useState(false);
@@ -68,11 +70,15 @@ export function PosWorkspaceShell() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="no-print border-b bg-card/70 px-4 py-2.5 backdrop-blur">
+      <header className="no-print border-b border-border bg-card/95 px-4 py-2.5 shadow-2xs backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-base font-bold tracking-tight">{store.name}</span>
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
+            <span className="text-base font-bold tracking-tight text-foreground">{store.name}</span>
+            <Badge
+              variant="outline"
+              className="border-primary/25 bg-primary/5 font-mono text-[11px] text-primary"
+            >
               {store.seeded.primary_doc_type.replace(/_/g, " ").toUpperCase()}
             </Badge>
             <Badge variant="secondary" className="font-mono text-[11px]">
@@ -81,16 +87,23 @@ export function PosWorkspaceShell() {
             <SlotOutlet name="header_badges" />
           </div>
 
-          <nav className="flex flex-wrap items-center gap-2">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <nav className="flex flex-wrap items-center gap-1.5">
+            {navLinks.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={
+                    active
+                      ? "rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground shadow-2xs"
+                      : "rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                  }
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
             {stores.length > 1 ? (
               <select

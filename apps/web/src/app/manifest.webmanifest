@@ -4,8 +4,8 @@
   "description": "Offline-first multi-tenant Indian GST POS and retail operating system.",
   "start_url": "/pos",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f172a",
+  "background_color": "#F4F6FA",
+  "theme_color": "#1D4ED8",
   "icons": [
     {
       "src": "/next.svg",

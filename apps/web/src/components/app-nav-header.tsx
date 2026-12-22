@@ -35,12 +35,16 @@ export function AppNavHeader({
   if (!store || !config) return null;
 
   return (
-    <header className="no-print border-b bg-card/80 backdrop-blur">
+    <header className="no-print border-b border-border bg-card/95 shadow-2xs backdrop-blur">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-base font-bold tracking-tight">{store.name}</span>
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
+            <span className="text-base font-bold tracking-tight text-foreground">{store.name}</span>
+            <Badge
+              variant="outline"
+              className="border-primary/25 bg-primary/5 font-mono text-[11px] text-primary"
+            >
               {store.seeded.primary_doc_type.replace(/_/g, " ").toUpperCase()}
             </Badge>
             <Badge variant="secondary" className="text-[11px]">

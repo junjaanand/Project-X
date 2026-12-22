@@ -1189,6 +1189,7 @@ export function CounterGridLayout({ store }: LayoutProps) {
 
           <Button
             type="button"
+            variant="pay"
             size="lg"
             disabled={cartLines.length === 0}
             onClick={() => setPaymentDialogOpen(true)}

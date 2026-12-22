@@ -492,6 +492,7 @@ export function SplitPaymentDialog({
                 </Button>
                 <Button
                   type="button"
+                  variant="pay"
                   disabled={submitting}
                   onClick={() => void finalizeOrderAndPay(false)}
                 >

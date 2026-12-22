@@ -629,6 +629,7 @@ export function TableOrderDrawer({
                       <Button
                         type="button"
                         size="sm"
+                        className="bg-amber-600 text-white shadow-xs hover:bg-amber-700"
                         disabled={busyAction || pendingLines.length === 0 || orderLocked}
                         onClick={() => void sendKotRound()}
                         data-testid="send-kot-btn"
@@ -869,6 +870,7 @@ export function TableOrderDrawer({
 
                   <Button
                     type="button"
+                    variant="pay"
                     size="lg"
                     className="h-11 w-full text-sm font-bold"
                     data-testid="settle-table-btn"
