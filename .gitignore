@@ -14,16 +14,24 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
-# Node / Next.js
+# Node / Next.js / Playwright / Vercel
 node_modules/
 .next/
 out/
 dist/
+build/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+.vercel
 test-results/
 playwright-report/
+
+# Logs, local DBs & keys
+*.log
+*.pem
+*.sqlite*
+*.db
 
 # IDE & OS
 .vscode/
